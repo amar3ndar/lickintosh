@@ -1,4 +1,5 @@
 {
+  "Statistiques système": "System stats",
  "+ Nouvelle": "+ New",
  "Accueil": "Home",
  "Accès rapide": "Quick Access",
@@ -14,6 +15,8 @@
  "Afficher l'icône": "Show icon",
  "Afficher la batterie": "Show battery",
  "Afficher la date": "Show date",
+ "Fond en verre": "Glass background",
+ "Barre supérieure": "Top bar",
  "Afficher la notch": "Show notch",
  "Afficher le badge de notification": "Show notification badge",
  "Afficher le mini lecteur multimédia": "Show mini media player",

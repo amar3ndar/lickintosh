@@ -14,7 +14,7 @@ Singleton {
     readonly property string repoFromFile: repoFile.loaded ? repoFile.text().trim() : ""
     readonly property string script: Quickshell.env("LICKINTOSH_SETUP") || ((repoFromFile !== "" ? repoFromFile : Quickshell.shellDir + "/..") + "/setup.fish")
     readonly property string repoDir: script.substring(0, script.lastIndexOf("/"))
-    readonly property string projectUrl: "https://github.com/kelian-4/lickintosh"
+    readonly property string projectUrl: "https://github.com/amar3ndar/lickintosh"
 
     property bool installed: false
     property bool busy: false
@@ -37,7 +37,7 @@ Singleton {
     readonly property string branch: root.chosenChannel !== "" ? root.chosenChannel
         : (root.channels.indexOf(root.savedChannel) >= 0 ? root.savedChannel
         : (root.channels.indexOf(root.currentBranch) >= 0 ? root.currentBranch : "main"))
-    readonly property var channels: ["main", "dev", "liquidglass-recherche"]
+    readonly property var channels: ["main"]
 
     function setChannel(b) {
         root.chosenChannel = b

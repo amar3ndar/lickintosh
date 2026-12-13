@@ -266,6 +266,25 @@ Scope {
         command: ["true"]
     }
 
+    // First start: point Finder and Browser at installed apps, in the same order as programs.lua.
+    Process {
+        id: _defaultApps
+        command: ["sh", "-c",
+            "first() { for c; do command -v $c >/dev/null && { echo $c; return; }; done; echo; }; " +
+            "first dolphin nautilus thunar pcmanfm-qt pcmanfm nemo caja; " +
+            "first helium zen-browser firefox brave google-chrome-stable chromium librewolf microsoft-edge-stable vivaldi opera"]
+        stdout: StdioCollector { id: _defaultAppsOut }
+        onExited: {
+            var found = _defaultAppsOut.text.split("\n")
+            var icons = { "brave": "brave-browser", "google-chrome-stable": "google-chrome", "microsoft-edge-stable": "microsoft-edge" }
+            dockRoot.pinnedApps = dockRoot.pinnedApps.map(function(a) {
+                if (a.name === "Finder")  return Object.assign({}, a, { cmd: found[0] })
+                if (a.name === "Browser") return Object.assign({}, a, { cmd: found[1], icon: icons[found[1]] || found[1] })
+                return a
+            }).filter(function(a) { return a.cmd })
+        }
+    }
+
     Process {
         id: _stateLoad
         command: ["sh", "-c", "cat " + dockRoot._statePath + " 2>/dev/null"]
@@ -290,6 +309,7 @@ Scope {
             }
             dockRoot._stateLoaded = true
             if (needSave) dockRoot.saveState()
+            if (text === "") _defaultApps.running = true
             dockRoot._syncAutostartFile()
         }
     }
@@ -398,9 +418,24 @@ Scope {
         dockRoot.cycleIndex = ci
     }
 
+    // Pins made from a running app store its window class ("zen"), which is often not a
+    // command: start those through their desktop entry instead.
+    function launchCommand(cmd) {
+        var de = DesktopEntries.heuristicLookup(cmd)
+        return de && de.id ? "gtk-launch '" + de.id + ".desktop'" : cmd
+    }
+
     function launchDetached(cmd) {
         if (!cmd || cmd === "") return
+        cmd = dockRoot.launchCommand(cmd)
         dockRoot.dispatchLua('hl.dsp.exec_cmd("' + cmd.replace(/"/g, '\\"') + '")')
+    }
+
+    function openTrash() {
+        Quickshell.execDetached(["sh", "-c",
+            "command -v dolphin >/dev/null && exec dolphin trash:/; " +
+            "for f in nautilus thunar nemo caja pcmanfm-qt pcmanfm; do command -v $f >/dev/null && exec $f trash:///; done; " +
+            "exec gio open trash:///"])
     }
 
     function launchSettingsApp() {
@@ -497,7 +532,7 @@ Scope {
         for (var i = 0; i < dockRoot.pinnedApps.length; i++) {
             var e = dockRoot.pinnedApps[i]
             if (e.autostart && e.cmd)
-                cmdLines.push('    hl.exec_cmd("' + e.cmd.replace(/"/g, '\\"') + '")')
+                cmdLines.push('    hl.exec_cmd("' + dockRoot.launchCommand(e.cmd).replace(/"/g, '\\"') + '")')
         }
         var content = '-- Généré automatiquement par le Dock — ne pas éditer à la main\n' +
                       'hl.on("hyprland.start", function()\n' +
@@ -936,7 +971,7 @@ Scope {
                                 instances:     []
                                 menuMode:      "trash"
 
-                                onClicked: Quickshell.execDetached(["dolphin", "trash:/"])
+                                onClicked: dockRoot.openTrash()
                             }
 
                             Item {
@@ -1231,7 +1266,7 @@ Scope {
                             label:   I18n.tr("Ouvrir la corbeille")
                             onHoveredIn: dockRoot.submenuVisible = false
                             onActivated: {
-                                Quickshell.execDetached(["dolphin", "trash:/"])
+                                dockRoot.openTrash()
                                 dockRoot.closeContextMenu()
                             }
                         }

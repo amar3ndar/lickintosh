@@ -6,15 +6,28 @@
 
 **A macOS Tahoe-inspired desktop shell for Hyprland, built with [Quickshell](https://quickshell.org).**
 
-![Last commit](https://img.shields.io/github/last-commit/kelian-4/lickintosh/dev?style=for-the-badge&labelColor=1e1e2e)
-![Stars](https://img.shields.io/github/stars/kelian-4/lickintosh?style=for-the-badge&labelColor=1e1e2e)
-![Repo size](https://img.shields.io/github/repo-size/kelian-4/lickintosh?style=for-the-badge&labelColor=1e1e2e)
+![Last commit](https://img.shields.io/github/last-commit/amar3ndar/lickintosh/main?style=for-the-badge&labelColor=1e1e2e)
+![Stars](https://img.shields.io/github/stars/amar3ndar/lickintosh?style=for-the-badge&labelColor=1e1e2e)
+![Repo size](https://img.shields.io/github/repo-size/amar3ndar/lickintosh?style=for-the-badge&labelColor=1e1e2e)
 
 [Features](#-features-) · [Installation](#-installation-) · [Keybinds](#-keybinds-) · [Configuration](#-configuration-) · [Contributing](#-bugs-and-contributions-) · [FAQ](#-faq-) · [Credits](#-credits-and-licenses-)
 
 </div>
 
 <img width="1366" height="768" alt="2026-11-15_13:12:24" src="https://github.com/user-attachments/assets/bba9e432-9503-44a3-b68d-7e639a09ac38" />
+
+> [!NOTE]
+> This is a modified version of [kelian-4/lickintosh](https://github.com/kelian-4/lickintosh), the original project, which deserves the credit. Report problems with this version [here](https://github.com/amar3ndar/lickintosh/issues), not there.
+>
+> **What is different (since 13 December 2026)**
+> - Top bar: liquid glass background, live system stats (power, GPU, CPU, RAM, network), battery pill, Arch logo. Wi-Fi, Bluetooth, volume, Spotlight and AI icons are hidden by default: turn them on in Settings → Top Bar.
+> - Glass kitty and Nautilus windows, using [hyprglass](https://github.com/hyprnux/hyprglass) (built by the installer).
+> - Night Shift keeps working when Settings is closed.
+> - Dock: pinned apps open through their desktop entry, and Finder, Browser and Trash use the apps you have installed.
+> - Lower CPU and battery use: the compositor scene capture is off by default.
+> - `Print` takes an area screenshot (was `SUPER + Print`).
+>
+> The GPU figure needs an Intel GPU (i915 driver) and is hidden otherwise. Tested on Arch Linux only.
 
 ## • features •
 
@@ -87,7 +100,7 @@
 ## • installation •
 
 ```sh
-git clone https://github.com/kelian-4/lickintosh.git
+git clone https://github.com/amar3ndar/lickintosh.git
 cd lickintosh
 ./setup.sh
 ```
@@ -139,7 +152,7 @@ The main modifier is `SUPER`.
 | `SUPER + SHIFT + 1` to `0` | Send the window to a workspace |
 | `CTRL + SUPER + left` / `right` | Previous / next workspace |
 | `SUPER + S` | Special workspace |
-| `SUPER + Print` | Area screenshot, saved to `~/Pictures/Screenshots` and copied |
+| `Print` | Area screenshot, saved to `~/Pictures/Screenshots` and copied |
 | `SUPER + SHIFT + Print` | Area screenshot, copied only |
 | `ALT + SUPER + Escape` | Kill a window (`hyprctl kill`) |
 
@@ -171,7 +184,7 @@ The Liquid Glass shaders are rebuilt with `src/tools/liquid-glass/build-shaders.
 
 ## • bugs and contributions •
 
-Lickintosh is young and 1.2 is a beta: if something breaks, open an [issue](https://github.com/kelian-4/lickintosh/issues) with your distribution, the output of `./setup.fish --doctor` and the file `~/.local/state/lickintosh/shell.log`. Pull requests (code, translations, documentation fixes) are welcome; see `CONTRIBUTING.md`.
+Lickintosh is young and 1.2 is a beta: if something breaks, open an [issue](https://github.com/amar3ndar/lickintosh/issues) with your distribution, the output of `./setup.fish --doctor` and the file `~/.local/state/lickintosh/shell.log`. Pull requests (code, translations, documentation fixes) are welcome; see `CONTRIBUTING.md`.
 
 ## • faq •
 

@@ -42,8 +42,8 @@ for _, direction in ipairs({ "left", "right", "up", "down" }) do
 end
 
 hl.bind(
-    mainMod .. " + PRINT",
-    hl.dsp.exec_cmd([[mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +%F_%T).png | wl-copy]])
+    "PRINT",
+    hl.dsp.exec_cmd([[mkdir -p ~/Pictures/Screenshots && geom=$(slurp) && grim -g "$geom" - | tee ~/Pictures/Screenshots/$(date +%F_%T).png | wl-copy]])
 )
 hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
 

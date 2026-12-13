@@ -16,6 +16,8 @@ Singleton {
     property int temperature: 4000
     property bool available: true
     property bool restarting: false
+    // Only the main shell runs hyprsunset; the settings process just edits the config
+    property bool applyToCompositor: true
 
     function toggle() {
         if (root.available) root.enabled = !root.enabled
@@ -50,6 +52,13 @@ Singleton {
         function onReadyChanged() { root._restore() }
     }
 
+    // Follow changes written by the other process (settings <-> shell)
+    Connections {
+        target: ShellConfig.options.session
+        function onNightShiftChanged() { root._restore() }
+        function onNightTemperatureChanged() { root._restore() }
+    }
+
     Timer {
         id: restartTimer
         interval: 350
@@ -64,7 +73,7 @@ Singleton {
     }
 
     Loader {
-        active: root.enabled && root.available && !root.restarting
+        active: root.applyToCompositor && root.enabled && root.available && !root.restarting
 
         sourceComponent: Process {
             command: ["hyprsunset", "-t", String(root.temperature)]

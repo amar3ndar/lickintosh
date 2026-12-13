@@ -5,6 +5,7 @@ import QtQuick.Effects
 import Quickshell.Services.Notifications
 import Quickshell
 import qs.services
+import qs.components.glass
 import qs.ui.topbar.menubar
 import qs.ui.topbar.notch
 import qs.ui.topbar.statusarea
@@ -63,6 +64,50 @@ Rectangle {
         function onNotification(notification) {
             if (NotifService.dndEnabled || !root.notchEnabled) return
             NotchState.notifyIncoming(notification.appName, notification.summary, notification.appIcon)
+        }
+    }
+
+    readonly property bool glassVisible: ShellConfig.options.topbar.glassBackground
+    readonly property var  glassScreen:  root.hostWindow ? root.hostWindow.screen : null
+
+    Loader {
+        id: glassLoader
+        active: root.glassVisible && !Theme.plainSurfaces && root.glassScreen !== null
+
+        sourceComponent: LiquidGlassBackdrop {
+            element: "menubar"
+            // The bar sits on the top layer: sample below it, or the glass would capture itself
+            sceneLevel: "top"
+            wallpaperPath: GlassWallpaper.path
+            screenSize: Qt.size(root.glassScreen.width, root.glassScreen.height)
+            monitorName: root.glassScreen.name
+            captureWindows: ShellConfig.options.glass.captureWindows
+            captureInterval: ShellConfig.options.glass.captureIntervalMs
+            windowOpacity: ShellConfig.options.glass.windowOpacity
+            windowOpacityByClass: ShellConfig.options.glass.windowOpacityByClass
+        }
+    }
+
+    Item {
+        id: barGlass
+        anchors.fill: parent
+        anchors.leftMargin:  8
+        anchors.rightMargin: 8
+        anchors.topMargin:    1
+        anchors.bottomMargin: 1
+        visible: root.glassVisible
+
+        TahoeGlass {
+            anchors.fill: parent
+            backdrop: glassLoader.item
+            cornerRadius: height / 2
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            radius: height / 2
+            color: Theme.surfaceFor("menubar")
+            visible: Theme.plainSurfaces
         }
     }
 

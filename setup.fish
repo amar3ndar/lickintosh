@@ -444,11 +444,11 @@ function pkg_for --argument-names family item
         case plugin_build
             switch $family
                 case arch
-                    printf '%s\n' cmake ninja pkgconf gcc hyprland glslang pixman libdrm libinput libxkbcommon wayland mesa libglvnd systemd-libs lua qt6-base qt6-declarative
+                    printf '%s\n' cmake ninja make pkgconf gcc hyprland glslang pixman libdrm libinput libxkbcommon wayland mesa libglvnd systemd-libs lua qt6-base qt6-declarative
                 case debian
-                    printf '%s\n' cmake ninja-build pkg-config g++ hyprland hyprland-dev glslang-dev libpixman-1-dev libdrm-dev libinput-dev libudev-dev libxkbcommon-dev libwayland-dev libegl-dev libgles-dev libgbm-dev liblua5.4-dev qt6-base-dev qt6-declarative-dev
+                    printf '%s\n' cmake ninja-build make pkg-config g++ hyprland hyprland-dev glslang-dev libpixman-1-dev libdrm-dev libinput-dev libudev-dev libxkbcommon-dev libwayland-dev libegl-dev libgles-dev libgbm-dev liblua5.4-dev qt6-base-dev qt6-declarative-dev
                 case fedora
-                    printf '%s\n' cmake ninja-build pkgconf-pkg-config gcc-c++ hyprland-devel glslang-devel pixman-devel libdrm-devel libinput-devel systemd-devel libxkbcommon-devel wayland-devel mesa-libEGL-devel mesa-libGLES-devel mesa-libgbm-devel lua-devel qt6-qtbase-devel qt6-qtdeclarative-devel
+                    printf '%s\n' cmake ninja-build make pkgconf-pkg-config gcc-c++ hyprland-devel glslang-devel pixman-devel libdrm-devel libinput-devel systemd-devel libxkbcommon-devel wayland-devel mesa-libEGL-devel mesa-libGLES-devel mesa-libgbm-devel lua-devel qt6-qtbase-devel qt6-qtdeclarative-devel
             end
         case hyprpm hyprpm_build
             switch $family
@@ -996,6 +996,7 @@ function run_uninstall
     for p in $present
         rm -rf $p
     end
+    sh $src/tools/lickintosh-windowglass uninstall >/dev/null
     set -l xdg_rm (xdg_icons_dir)
     for t in $themes
         test -L $xdg_rm/$t; and rm -f $xdg_rm/$t
@@ -1525,7 +1526,7 @@ set -l plug_root ~/.local/share/lickintosh
 set -l plug_so $plug_root/plugins/lickintosh_blur.so
 set -l plug_qml ~/.local/lib/lickintosh/qml
 function plugin_missing
-    for tool in cmake ninja pkg-config
+    for tool in cmake ninja pkg-config make
         command -q $tool; or echo $tool
     end
     command -q g++; or command -q c++; or command -q clang++; or echo g++
@@ -1615,6 +1616,14 @@ else
         msg "    echec de la compilation : le verre utilisera la capture classique"
         set -a warnings "plugin du verre : compilation echouee (relance setup.fish apres avoir installe les dependances de developpement de Hyprland)"
     end
+end
+
+say "Fenetres en verre (kitty, Nautilus)"
+if set -q _flag_no_hypr
+    msg "    configuration Hyprland conservee (--no-hypr), etape ignoree"
+else
+    run_logged "hyprglass" sh $src/tools/lickintosh-windowglass install
+    or set -a warnings "verre des fenetres absent : kitty et Nautilus gardent leur aspect normal"
 end
 
 say "Applications GTK (dconf)"

@@ -61,6 +61,31 @@ Singleton {
         root.topMemory = list.slice(0, 6)
     }
 
+    property real gpuPercent:    0
+    property bool gpuAvailable:  false
+    property real batteryWatts:  0
+
+    property var _prevGpu: null
+    // ponytail: share of time the Intel GPU was awake (RC6 counter, first card, no root needed). Reads a few
+    // points above true render load; sum drm-engine-render from /proc/*/fdinfo if that ever matters.
+    Process {
+        id: _gpuPowerProc
+        command: ["sh", "-c",
+            "cat /sys/class/drm/card*/gt/gt0/rc6_residency_ms 2>/dev/null | head -n1 | grep . || echo -1; " +
+            "cat /sys/class/power_supply/BAT*/power_now 2>/dev/null | head -n1"]
+        stdout: StdioCollector { onStreamFinished: root._parseGpuPower(text) }
+    }
+
+    function _parseGpuPower(raw) {
+        var parts = raw.trim().split(/\s+/).map(Number)
+        root.batteryWatts = (parts[1] || 0) / 1e6
+        var idle = parts[0], now = Date.now()
+        root.gpuAvailable = idle >= 0
+        if (root._prevGpu && now > root._prevGpu.t)
+            root.gpuPercent = Math.max(0, Math.min(100, 100 * (1 - (idle - root._prevGpu.idle) / (now - root._prevGpu.t))))
+        root._prevGpu = { idle: idle, t: now }
+    }
+
     property var _prevCpu: null
     property var _prevNet: null
 
@@ -192,6 +217,7 @@ Singleton {
             if (!_cpuProc.running)  _cpuProc.running = true
             if (!_memProc.running)  _memProc.running = true
             if (!_netProc.running)  _netProc.running = true
+            if (ShellConfig.options.topbar.showStats && !_gpuPowerProc.running) _gpuPowerProc.running = true
             root.batteryHistory = root._pushHistory(root.batteryHistory, NotchState.batteryPercent)
             if (root.topMemoryWatchers > 0 && !_topProc.running) _topProc.running = true
         }

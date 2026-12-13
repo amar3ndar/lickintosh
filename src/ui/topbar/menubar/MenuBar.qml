@@ -12,7 +12,7 @@ RowLayout {
 
     Image {
         id: appleBtn
-        source: Qt.resolvedUrl("../../../assets/pngs/linux-logo.png")
+        source: Qt.resolvedUrl("../../../assets/icons/arch-logo.svg")
         sourceSize: Qt.size(64, 64)
         fillMode: Image.PreserveAspectFit
         smooth: true

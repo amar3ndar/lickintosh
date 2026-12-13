@@ -104,6 +104,7 @@ Singleton {
     readonly property var glassElements: [
         { id: "*",           name: "Tous" },
         { id: "dock",        name: "Dock" },
+        { id: "menubar",     name: "Barre supérieure" },
         { id: "spotlight",   name: "Spotlight" },
         { id: "cc",          name: "Centre de contrôle" },
         { id: "notifcenter", name: "Notifications" },

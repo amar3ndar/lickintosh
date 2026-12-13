@@ -68,6 +68,18 @@ ContentPage {
         title: I18n.tr("Éléments affichés")
 
         ConfigSwitch {
+            text: I18n.tr("Statistiques système")
+            checked: ShellConfig.options.topbar.showStats
+            onToggled: function(v) { ShellConfig.options.topbar.showStats = v }
+        }
+
+        ConfigSwitch {
+            text: I18n.tr("Volume")
+            checked: ShellConfig.options.topbar.showVolume
+            onToggled: function(v) { ShellConfig.options.topbar.showVolume = v }
+        }
+
+        ConfigSwitch {
             text: I18n.tr("Bluetooth")
             checked: ShellConfig.options.topbar.showBluetooth
             onToggled: function(v) { ShellConfig.options.topbar.showBluetooth = v }
@@ -106,6 +118,12 @@ ContentPage {
 
     ContentSection {
         title: I18n.tr("Comportement")
+
+        ConfigSwitch {
+            text: I18n.tr("Fond en verre")
+            checked: ShellConfig.options.topbar.glassBackground
+            onToggled: function(v) { ShellConfig.options.topbar.glassBackground = v }
+        }
 
         ConfigSwitch {
             text: I18n.tr("Masquer et afficher automatiquement la barre")

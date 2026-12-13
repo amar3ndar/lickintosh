@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.VectorImage
 import Quickshell.Services.UPower
 import qs.services
 
@@ -15,31 +14,65 @@ RowLayout {
     readonly property bool onBattery:     UPower.onBattery
     readonly property real batPercentage: UPower.displayDevice.isLaptopBattery ? UPower.displayDevice.percentage : 1
     readonly property bool charging:      onBattery ? (UPower.displayDevice.state === 1) : true
-    readonly property string batIcon: {
-        var level = (batPercentage > 0.95) ? "100" :
-                    (batPercentage > 0.85) ? "090" :
-                    (batPercentage > 0.75) ? "080" :
-                    (batPercentage > 0.65) ? "070" :
-                    (batPercentage > 0.55) ? "060" :
-                    (batPercentage > 0.45) ? "050" :
-                    (batPercentage > 0.35) ? "040" :
-                    (batPercentage > 0.25) ? "030" :
-                    (batPercentage > 0.15) ? "020" :
-                    (batPercentage > 0.05) ? "010" : "000"
-        return "battery-" + level + (charging ? "-charging.svg" : ".svg")
-    }
+    readonly property bool low: !charging && batPercentage <= 0.2
 
     Item {
         id: _batBtn
-        width:  16
-        height: 16
+        implicitWidth:  31
+        implicitHeight: 16
         Layout.alignment: Qt.AlignVCenter
         visible: ShellConfig.options.topbar.batteryIconVisible
 
-        VectorImage {
-            source: "../../../../assets/icons/battery/" + root.batIcon
-            anchors.fill: parent
-            preferredRendererType: VectorImage.CurveRenderer
+        Rectangle {
+            id: _pill
+            width: 28
+            height: 15
+            radius: 4.5
+            color: Qt.rgba(1, 1, 1, 0.5)
+            anchors.verticalCenter: parent.verticalCenter
+
+            Item {
+                width: parent.width * root.batPercentage
+                height: parent.height
+                clip: true
+                Rectangle {
+                    width: _pill.width
+                    height: _pill.height
+                    radius: _pill.radius
+                    color: root.low ? "#FF453A" : "#FFFFFF"
+                }
+            }
+
+            Row {
+                anchors.centerIn: parent
+                spacing: 0
+                Text {
+                    visible: ShellConfig.options.topbar.batteryTextVisible
+                    text: Math.round(root.batPercentage * 100)
+                    color: "#1C1C1E"
+                    font.family: "SF Pro Text"
+                    font.pixelSize: root.charging && text.length > 2 ? 9 : 11
+                    font.weight: Font.Bold
+                    renderType: Text.NativeRendering
+                }
+                Text {
+                    visible: root.charging
+                    text: "\u26A1\uFE0E"
+                    color: "#1C1C1E"
+                    font.pixelSize: 9
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+            }
+        }
+
+        Rectangle {
+            anchors.left: _pill.right
+            anchors.leftMargin: 1
+            anchors.verticalCenter: _pill.verticalCenter
+            width: 2
+            height: 5
+            radius: 1
+            color: Qt.rgba(1, 1, 1, 0.5)
         }
 
         MouseArea {
@@ -58,6 +91,6 @@ RowLayout {
         font.pixelSize: 13
         renderType:     Text.NativeRendering
         Layout.alignment: Qt.AlignVCenter
-        visible: ShellConfig.options.topbar.batteryTextVisible
+        visible: ShellConfig.options.topbar.batteryTextVisible && !ShellConfig.options.topbar.batteryIconVisible
     }
 }

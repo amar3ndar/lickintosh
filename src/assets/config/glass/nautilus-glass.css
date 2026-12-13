@@ -1,0 +1,21 @@
+/* See-through Nautilus, so hyprglass can draw liquid glass behind it.
+   Scoped to .nautilus-window: other GTK4 apps are not affected.
+   Last number = darkness: higher is easier to read, lower is clearer. */
+window.nautilus-window {
+  background-color: rgba(16, 16, 16, 0.45);
+}
+window.nautilus-window .sidebar-pane,
+window.nautilus-window .content-pane,
+window.nautilus-window toolbarview,
+window.nautilus-window headerbar,
+window.nautilus-window .top-bar,
+window.nautilus-window .navigation-sidebar,
+window.nautilus-window .view,
+window.nautilus-window gridview,
+window.nautilus-window listview,
+window.nautilus-window columnview,
+window.nautilus-window columnview > header > button,
+window.nautilus-window scrolledwindow {
+  background-color: transparent;
+  background-image: none;
+}

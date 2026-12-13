@@ -40,6 +40,8 @@ ShellRoot {
     property int  volumeX:           0
     property bool interfaceShown:    false
     property bool startupDecided:    false
+    // Singletons load lazily: reference it so Night Shift starts with the shell
+    readonly property bool nightShiftEnabled: NightShift.enabled
 
     Connections {
         target: WorkspaceWatcher

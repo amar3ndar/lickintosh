@@ -6,9 +6,9 @@
 
 **Une interface de bureau inspirée de macOS Tahoe pour Hyprland, écrite avec [Quickshell](https://quickshell.org).**
 
-![Dernier commit](https://img.shields.io/github/last-commit/kelian-4/lickintosh/dev?style=for-the-badge&labelColor=1e1e2e)
-![Étoiles](https://img.shields.io/github/stars/kelian-4/lickintosh?style=for-the-badge&labelColor=1e1e2e)
-![Taille du dépôt](https://img.shields.io/github/repo-size/kelian-4/lickintosh?style=for-the-badge&labelColor=1e1e2e)
+![Dernier commit](https://img.shields.io/github/last-commit/amar3ndar/lickintosh/main?style=for-the-badge&labelColor=1e1e2e)
+![Étoiles](https://img.shields.io/github/stars/amar3ndar/lickintosh?style=for-the-badge&labelColor=1e1e2e)
+![Taille du dépôt](https://img.shields.io/github/repo-size/amar3ndar/lickintosh?style=for-the-badge&labelColor=1e1e2e)
 
 [Fonctionnalités](#-fonctionnalités-) · [Installation](#-installation-) · [Raccourcis](#-raccourcis-clavier-) · [Configuration](#-configuration-) · [Contribuer](#-bugs-et-contributions-) · [FAQ](#-faq-) · [Remerciements](#-remerciements-et-licences-)
 
@@ -22,6 +22,19 @@
 
 
 
+
+> [!NOTE]
+> Ceci est une version modifiée de [kelian-4/lickintosh](https://github.com/kelian-4/lickintosh), le projet d'origine, à qui revient le mérite. Signale les problèmes de cette version [ici](https://github.com/amar3ndar/lickintosh/issues), pas là-bas.
+>
+> **Ce qui change (depuis le 13 décembre 2026)**
+> - Barre : fond en verre, statistiques système en direct (puissance, GPU, CPU, RAM, réseau), pastille de batterie, logo Arch. Les icônes Wi-Fi, Bluetooth, volume, Spotlight et IA sont masquées par défaut : réactive-les dans Réglages → Top Bar.
+> - Fenêtres kitty et Nautilus en verre, avec [hyprglass](https://github.com/hyprnux/hyprglass) (compilé par l'installateur).
+> - Night Shift continue de fonctionner quand les Réglages sont fermés.
+> - Dock : les apps épinglées s'ouvrent via leur entrée de bureau ; Finder, Navigateur et Corbeille utilisent les apps installées.
+> - Moins de CPU et de batterie : la capture de la scène du compositeur est désactivée par défaut.
+> - `Impr` capture une zone (au lieu de `SUPER + Impr`).
+>
+> La valeur GPU demande un GPU Intel (pilote i915) et est masquée sinon. Testé uniquement sous Arch Linux.
 
 ## • fonctionnalités •
 
@@ -92,7 +105,7 @@
 ## • installation •
 
 ```sh
-git clone https://github.com/kelian-4/lickintosh.git
+git clone https://github.com/amar3ndar/lickintosh.git
 cd lickintosh
 ./setup.sh
 ```
@@ -144,7 +157,7 @@ Le modificateur principal est `SUPER`.
 | `SUPER + SHIFT + 1` à `0` | Envoyer la fenêtre à l'espace de travail |
 | `CTRL + SUPER + gauche` / `droite` | Espace de travail précédent / suivant |
 | `SUPER + S` | Espace de travail spécial |
-| `SUPER + Impr` | Capture d'une zone, enregistrée dans `~/Pictures/Screenshots` et copiée |
+| `Impr` | Capture d'une zone, enregistrée dans `~/Pictures/Screenshots` et copiée |
 | `SUPER + SHIFT + Impr` | Capture d'une zone, copiée seulement |
 | `ALT + SUPER + Échap` | Tuer une fenêtre (`hyprctl kill`) |
 
@@ -176,7 +189,7 @@ Les shaders Liquid Glass se recompilent avec `src/tools/liquid-glass/build-shade
 
 ## • bugs et contributions •
 
-Lickintosh est jeune et la 1.2 est une bêta : si quelque chose casse, ouvre une [issue](https://github.com/kelian-4/lickintosh/issues) avec ta distribution, la sortie de `./setup.fish --doctor` et le fichier `~/.local/state/lickintosh/shell.log`. Les pull requests (code, traductions, correction de la documentation) sont les bienvenues ; voir `CONTRIBUTING.md`.
+Lickintosh est jeune et la 1.2 est une bêta : si quelque chose casse, ouvre une [issue](https://github.com/amar3ndar/lickintosh/issues) avec ta distribution, la sortie de `./setup.fish --doctor` et le fichier `~/.local/state/lickintosh/shell.log`. Les pull requests (code, traductions, correction de la documentation) sont les bienvenues ; voir `CONTRIBUTING.md`.
 
 ## • faq •
 

@@ -265,3 +265,5 @@ F|| retire|| removed|| eliminado||END
 F|| actif|| active|| activo||END
 F|| au lieu de || instead of || en lugar de ||END
 F||relance setup.fish||run setup.fish again||vuelve a ejecutar setup.fish||END
+E||Fenetres en verre (kitty, Nautilus)||Glass windows (kitty, Nautilus)||Ventanas de cristal (kitty, Nautilus)||END
+F||verre des fenetres absent : kitty et Nautilus gardent leur aspect normal||window glass missing: kitty and Nautilus keep their normal look||cristal de ventanas ausente: kitty y Nautilus mantienen su aspecto normal||END

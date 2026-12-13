@@ -10,6 +10,7 @@ import qs.ui.topbar.statusarea.battery
 import qs.ui.topbar.statusarea.bluetooth
 import qs.ui.topbar.statusarea.wifi
 import qs.ui.topbar.statusarea.clock
+import qs.ui.topbar.statusarea.stats
 
 RowLayout {
     id: root
@@ -59,8 +60,14 @@ RowLayout {
             visible: implicitWidth > 0
         }
 
+        Stats {
+            Layout.alignment: Qt.AlignVCenter
+            visible: ShellConfig.options.topbar.showStats
+        }
+
         Volume {
             id: volumeIcon
+            visible: ShellConfig.options.topbar.showVolume
             Layout.alignment: Qt.AlignVCenter
             onToggleVolume: (x) => root.toggleVolume(x)
         }

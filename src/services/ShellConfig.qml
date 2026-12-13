@@ -57,6 +57,7 @@ Singleton {
 
             property JsonObject topbar: JsonObject {
                 property bool notchVisible:      true
+                property bool glassBackground:   true
                 property bool clockVisible:      true
                 property bool clockTextVisible:  true
                 property bool clockBadgeVisible: true
@@ -65,12 +66,14 @@ Singleton {
                 property bool batteryTextVisible:  true
                 property bool batteryIconVisible:  true
 
-                property bool showBluetooth:  true
-                property bool showWifi:       true
+                property bool showStats:      true
+                property bool showVolume:     false
+                property bool showBluetooth:  false
+                property bool showWifi:       false
                 property bool showSystemTray: true
                 property bool showControlCenter: true
-                property bool showAI:            true
-                property bool showSpotlight:     true
+                property bool showAI:            false
+                property bool showSpotlight:     false
                 property string clockFormat:  "ddd d MMM HH:mm"
                 property int    barHeight:    30
             }
@@ -210,7 +213,8 @@ Singleton {
                 property bool captureWindows: true
                 property bool captureWindowsSeeded: false
                 property int captureIntervalMs: 200
-                property bool compositorScene: true
+                // Off: exporting the scene makes the shell redraw without end (~35% CPU, twice the power use).
+                property bool compositorScene: false
                 property real windowOpacity: 1.0
                 property var windowOpacityByClass: ({ "kitty": 0.3 })
             }
