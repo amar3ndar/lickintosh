@@ -20,7 +20,7 @@
 > This is a modified version of [kelian-4/lickintosh](https://github.com/kelian-4/lickintosh), the original project, which deserves the credit. Report problems with this version [here](https://github.com/amar3ndar/lickintosh/issues), not there.
 >
 > **What is different (since 13 December 2026)**
-> - Top bar: liquid glass background, live system stats (power, GPU, CPU, RAM, network), battery pill, Arch logo, desktop switcher. Wi-Fi, Bluetooth, volume, Spotlight and AI icons are hidden by default: turn them on in Settings → Top Bar.
+> - Top bar: liquid glass background, live system stats (disk, GPU, CPU, RAM, network), battery pill, Arch logo, desktop switcher. Wi-Fi, Bluetooth, volume, Spotlight and AI icons are hidden by default: turn them on in Settings → Top Bar.
 > - Glass kitty and Nautilus windows, using [hyprglass](https://github.com/hyprnux/hyprglass) (built by the installer).
 > - Optional glass VS Code windows: run `src/tools/lickintosh-vscodeglass install`. It patches one VS Code file with sudo, and again after each update on Arch; `uninstall` undoes it.
 > - Night Shift keeps working when Settings is closed.

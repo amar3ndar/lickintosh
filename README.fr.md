@@ -27,7 +27,7 @@
 > Ceci est une version modifiée de [kelian-4/lickintosh](https://github.com/kelian-4/lickintosh), le projet d'origine, à qui revient le mérite. Signale les problèmes de cette version [ici](https://github.com/amar3ndar/lickintosh/issues), pas là-bas.
 >
 > **Ce qui change (depuis le 13 décembre 2026)**
-> - Barre : fond en verre, statistiques système en direct (puissance, GPU, CPU, RAM, réseau), pastille de batterie, logo Arch, sélecteur de bureaux. Les icônes Wi-Fi, Bluetooth, volume, Spotlight et IA sont masquées par défaut : réactive-les dans Réglages → Top Bar.
+> - Barre : fond en verre, statistiques système en direct (disque, GPU, CPU, RAM, réseau), pastille de batterie, logo Arch, sélecteur de bureaux. Les icônes Wi-Fi, Bluetooth, volume, Spotlight et IA sont masquées par défaut : réactive-les dans Réglages → Top Bar.
 > - Fenêtres kitty et Nautilus en verre, avec [hyprglass](https://github.com/hyprnux/hyprglass) (compilé par l'installateur).
 > - Fenêtres VS Code en verre, en option : lance `src/tools/lickintosh-vscodeglass install`. Un fichier de VS Code est modifié avec sudo, puis à chaque mise à jour sous Arch ; `uninstall` annule tout.
 > - Night Shift continue de fonctionner quand les Réglages sont fermés.

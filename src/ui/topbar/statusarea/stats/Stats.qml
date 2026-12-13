@@ -28,9 +28,10 @@ Row {
 
         Column {
             id: _col
+            anchors.horizontalCenter: parent.horizontalCenter
             spacing: -3
-            Label { text: stat.label; font.pixelSize: 9; font.weight: Font.DemiBold }
-            Label { text: stat.value; font.pixelSize: 14; font.weight: Font.Bold }
+            Label { anchors.horizontalCenter: parent.horizontalCenter; text: stat.label; font.pixelSize: 9; font.weight: Font.DemiBold }
+            Label { anchors.horizontalCenter: parent.horizontalCenter; text: stat.value; font.pixelSize: 14; font.weight: Font.Bold }
         }
     }
 
@@ -49,10 +50,7 @@ Row {
         }
     }
 
-    Stat {
-        label: "Sensor"
-        value: ResourcesState.batteryWatts > 0 ? Math.round(ResourcesState.batteryWatts) + "W" : "AC"
-    }
+    Stat { label: "Disk"; value: Math.round(ResourcesState.storagePercent) + "%" }
     Stat {
         visible: ResourcesState.gpuAvailable
         label: "GPU"
