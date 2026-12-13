@@ -68,6 +68,12 @@ ContentPage {
         title: I18n.tr("Éléments affichés")
 
         ConfigSwitch {
+            text: I18n.tr("Bureaux")
+            checked: ShellConfig.options.topbar.showWorkspaces
+            onToggled: function(v) { ShellConfig.options.topbar.showWorkspaces = v }
+        }
+
+        ConfigSwitch {
             text: I18n.tr("Statistiques système")
             checked: ShellConfig.options.topbar.showStats
             onToggled: function(v) { ShellConfig.options.topbar.showStats = v }

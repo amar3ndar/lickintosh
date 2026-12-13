@@ -3,6 +3,8 @@ import QtQuick.Layouts
 import QtQuick.Effects
 import qs.ui.topbar.menubar.activewindows
 import qs.ui.topbar.menubar.globalmenu
+import qs.ui.topbar.menubar.workspaces
+import qs.services
 
 RowLayout {
     id: menuBarRoot
@@ -32,6 +34,11 @@ RowLayout {
             cursorShape: Qt.PointingHandCursor
             onClicked: menuBarRoot.appleClicked()
         }
+    }
+
+    Workspaces {
+        Layout.alignment: Qt.AlignVCenter
+        visible: ShellConfig.options.topbar.showWorkspaces
     }
 
     ActiveWindow {

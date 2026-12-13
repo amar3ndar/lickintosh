@@ -66,6 +66,7 @@ Singleton {
                 property bool batteryTextVisible:  true
                 property bool batteryIconVisible:  true
 
+                property bool showWorkspaces: true
                 property bool showStats:      true
                 property bool showVolume:     false
                 property bool showBluetooth:  false
