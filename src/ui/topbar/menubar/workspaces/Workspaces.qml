@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Hyprland
+import qs.services
 
 Row {
     id: root
@@ -30,7 +31,7 @@ Row {
             height: 18
             radius: height / 2
             color: active ? "#FFFFFF" : Qt.rgba(1, 1, 1, mouse.containsMouse ? 0.22 : 0)
-            Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
+            Behavior on width { NumberAnimation { duration: ShellMotion.effects(); easing.type: Easing.BezierSpline; easing.bezierCurve: ShellMotion.effectsCurve } }
 
             Text {
                 anchors.centerIn: parent
