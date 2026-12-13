@@ -43,6 +43,9 @@ Screenshots of this version. The other screenshots on this page show the origina
 **Glass Files and kitty windows**
 <img src="src/assets/readme/after-glass-windows.jpg" alt="Glass Files and kitty windows">
 
+**Glass VS Code window** (optional)
+<img src="src/assets/readme/after-vscode.jpg" alt="Glass VS Code window">
+
 ## • features •
 
 **Top bar**

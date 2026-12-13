@@ -50,6 +50,9 @@ Captures de cette version. Les autres captures de cette page montrent le lickint
 **Fenêtres Fichiers et kitty en verre**
 <img src="src/assets/readme/after-glass-windows.jpg" alt="Fenêtres Fichiers et kitty en verre">
 
+**Fenêtre VS Code en verre** (en option)
+<img src="src/assets/readme/after-vscode.jpg" alt="Fenêtre VS Code en verre">
+
 ## • fonctionnalités •
 
 **Barre supérieure**
