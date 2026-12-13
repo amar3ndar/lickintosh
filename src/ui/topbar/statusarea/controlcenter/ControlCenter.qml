@@ -230,65 +230,9 @@ Scope {
         onTriggered: _wsGet.running = true
     }
 
-    property bool   wifiOn:   false
-    property string wifiSSID: "Wi-Fi"
-    property var    activeNet: null
-    property var    knownNets: []
-    property var    otherNets: []
-
-    Process {
-        id: _nmRadioGet
-        command: ["nmcli", "radio", "wifi"]
-        stdout: StdioCollector {
-            onStreamFinished: root.wifiOn = text.trim() === "enabled"
-        }
-    }
-
-    Process {
-        id: _nmAll
-        command: ["sh", "-c", "nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY,NAME device wifi list 2>/dev/null"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var active = null
-                var known = []
-                var other = []
-                var seen = []
-                var lines = text.trim().split("\n")
-                for (var i = 0; i < lines.length; i++) {
-                    var p = lines[i].split(":")
-                    var inuse = p[0] || ""
-                    var ssid = p[1] || ""
-                    var secured = p[3] ? p[3].trim() !== "--" : false
-                    var name = p[4] || ""
-                    if (!ssid || seen.indexOf(ssid) !== -1) continue
-                        seen.push(ssid)
-                        var net = { ssid: ssid, secured: secured, profile: name }
-                        if (inuse === "*") active = net
-                            else if (name !== "" && name !== "--") known.push(net)
-                                else other.push(net)
-                }
-                root.activeNet = active
-                root.knownNets = known
-                root.otherNets = other
-                if (active) root.wifiSSID = active.ssid
-                    else root.wifiSSID = "Wi-Fi"
-            }
-        }
-    }
-
-    Process { id: _nmOn;  command: ["nmcli", "radio", "wifi", "on"]  }
-    Process { id: _nmOff; command: ["nmcli", "radio", "wifi", "off"] }
-
-    Timer {
-        interval: 5000
-        running: true
-        repeat: true
-        triggeredOnStart: true
-        onTriggered: {
-            _nmRadioGet.running = true
-            _nmAll.running = true
-        }
-    }
+    readonly property bool   wifiOn:   NetworkManager.wifiEnabled
+    readonly property string wifiSSID: !wifiOn ? I18n.tr("Off")
+                                       : NetworkManager.active ? NetworkManager.active.ssid : I18n.tr("Non connecté")
 
     property string musicTitle:  "Not Playing"
     property string musicArtist: ""
@@ -1056,14 +1000,7 @@ Scope {
                                         anchors.fill: parent
                                         enabled: !root.wifiOpened
                                         pressAndHoldInterval: 300
-                                        onClicked: {
-                                            root.wifiOn = !root.wifiOn
-                                            if (root.wifiOn) {
-                                                _nmOn.running = true
-                                            } else {
-                                                _nmOff.running = true
-                                            }
-                                        }
+                                        onClicked: NetworkManager.enableWifi(!root.wifiOn)
                                         onPressAndHold: {
                                             root.wifiOpened = true
                                             root.btOpened = false

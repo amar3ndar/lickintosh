@@ -465,6 +465,20 @@ Scope {
     property bool _dockReveal: true
     property bool hoverActive: false
 
+    // Auto-hide only makes room for windows: on an empty desktop the dock stays.
+    readonly property bool desktopEmpty: Hyprland.focusedWorkspace !== null
+                                         && Hyprland.focusedWorkspace.toplevels.values.length === 0
+
+    onDesktopEmptyChanged: {
+        if (dockRoot.pinned) return
+        if (dockRoot.desktopEmpty) {
+            _hideTimer.stop()
+            dockRoot._dockReveal = true
+        } else if (!dockRoot.hoverActive && !dockRoot.menuVisible) {
+            _hideTimer.restart()
+        }
+    }
+
     onPinnedChanged: {
         if (!dockRoot.pinned && !dockRoot.hoverActive) {
             _hideTimer.restart()
@@ -479,7 +493,7 @@ Scope {
         interval: 800
         repeat:   false
         onTriggered: {
-            if (!dockRoot.pinned) {
+            if (!dockRoot.pinned && !dockRoot.desktopEmpty) {
                 dockRoot._dockReveal = false
                 dockRoot.closeContextMenu()
             }
