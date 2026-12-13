@@ -1,0 +1,61 @@
+#!/bin/sh
+# lickintosh-vscodeglass: liquid glass behind Visual Studio Code windows (optional, needs lickintosh-windowglass).
+#
+#   lickintosh-vscodeglass install     make the VS Code window see-through (asks for sudo), then set the colours
+#   lickintosh-vscodeglass uninstall   undo everything "install" did
+#
+# The sudo part is tools/vscode-glass. Restart VS Code afterwards.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+COLORS="$HERE/../assets/config/glass/vscode-glass.json"
+SETTINGS="${XDG_CONFIG_HOME:-$HOME/.config}/Code/User/settings.json"
+PREVIOUS="${XDG_STATE_HOME:-$HOME/.local/state}/lickintosh/vscode-glass-previous.json" # your own colours, for uninstall
+
+colors() { # install | uninstall
+    python3 - "$1" "$COLORS" "$SETTINGS" "$PREVIOUS" <<'PY'
+import json, os, sys
+mode, colors, settings, previous = sys.argv[1:]
+KEY = "workbench.colorCustomizations"
+glass = json.load(open(colors))
+text = open(settings, encoding="utf-8").read() if os.path.exists(settings) else ""
+try:
+    data = json.loads(text) if text.strip() else {}
+except ValueError:
+    sys.exit(f"{settings} has comments, left unchanged: edit {KEY} yourself, the glass colours are in {colors}")
+current = data.setdefault(KEY, {})
+if mode == "install":
+    if not os.path.exists(previous):
+        os.makedirs(os.path.dirname(previous), exist_ok=True)
+        json.dump({k: current[k] for k in glass if k in current}, open(previous, "w"), indent=4)
+    current.update(glass)
+else:
+    old = json.load(open(previous)) if os.path.exists(previous) else {}
+    for key, value in glass.items():
+        if current.get(key) == value: # a colour changed since then is yours: keep it
+            del current[key]
+            if key in old:
+                current[key] = old[key]
+    if not current:
+        del data[KEY]
+os.makedirs(os.path.dirname(settings), exist_ok=True)
+out = json.dumps(data, indent=4, ensure_ascii=False) + "\n"
+open(settings, "w", encoding="utf-8").write(out)
+if mode == "uninstall" and os.path.exists(previous):
+    os.remove(previous)
+PY
+}
+
+case "${1:-}" in
+    install)
+        command -v python3 >/dev/null 2>&1 || { echo "missing tool: python3" >&2; exit 1; }
+        sudo sh "$HERE/vscode-glass" install || exit 1
+        colors install
+        ;;
+    uninstall)
+        sudo sh "$HERE/vscode-glass" uninstall || exit 1
+        colors uninstall
+        ;;
+    *)
+        sed -n '2,5s/^# \{0,1\}//p' "$0"
+        exit 2
+        ;;
+esac

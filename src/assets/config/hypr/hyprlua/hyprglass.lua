@@ -1,4 +1,4 @@
--- Liquid glass for kitty and Nautilus only (https://github.com/hyprnux/hyprglass)
+-- Liquid glass for kitty, Nautilus and VS Code only (https://github.com/hyprnux/hyprglass)
 -- After a Hyprland update the plugin pauses itself until rebuilt.
 local so = (os.getenv("HOME") or "") .. "/.local/share/hyprglass/hyprglass.so"
 
@@ -28,7 +28,7 @@ if hl.plugin.hyprglass then
         dark = { brightness = 0.95, contrast = 1.0, saturation = 1.45, tint_color = 0x10101414 },
     })
 
-    for _, class in ipairs({ "^kitty$", "^org\\.gnome\\.Nautilus$" }) do
+    for _, class in ipairs({ "^kitty$", "^org\\.gnome\\.Nautilus$", "^com\\.microsoft\\.VSCode$" }) do
         hl.window_rule({ match = { class = class }, tag = "+hyprglass_enabled" })
         hl.window_rule({ match = { class = class }, tag = "+hyprglass_preset_kitty" })
     end

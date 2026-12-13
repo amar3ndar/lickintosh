@@ -1,0 +1,67 @@
+#!/bin/sh
+# vscode-glass: make VS Code windows see-through, so hyprglass can draw liquid glass behind them.
+#
+#   sudo ./vscode-glass install     patch VS Code, and patch it again after every update (pacman hook)
+#   sudo vscode-glass uninstall     undo everything "install" did
+#
+# Only out/mainImpl.js changes; VS Code does not checksum it, so there is no "corrupt installation" warning.
+# Colours and darkness live in settings.json (workbench.colorCustomizations, titleBar.activeBackground).
+JS="${VSCODE_JS:-/usr/share/code/resources/app/out/mainImpl.js}"
+BIN=/usr/local/bin/vscode-glass
+HOOK=/etc/pacman.d/hooks/vscode-glass.hook
+MARK='/* vscode-glass */'
+
+patch() {
+    grep -qF "$MARK" "$JS" && { echo "vscode-glass: already patched"; return 0; }
+    tmp="$(mktemp)" || return 1
+    sed -e 's/{backgroundColor:[A-Za-z0-9_$]*\.getBackgroundColor(),minWidth:/{backgroundColor:"#00000000",transparent:!0,minWidth:/' \
+        -e 's/\.setBackgroundColor([A-Za-z0-9_$]*\.colorInfo\.background)/.setBackgroundColor("#00000000")/' "$JS" > "$tmp"
+    if ! grep -qF '{backgroundColor:"#00000000",transparent:!0,minWidth:' "$tmp" ||
+        ! grep -qF '.setBackgroundColor("#00000000")' "$tmp"; then
+        rm -f "$tmp"
+        echo "vscode-glass: this VS Code version is different, left unpatched" >&2
+        return 1
+    fi
+    cat >> "$tmp" <<'JSEND'
+
+/* vscode-glass */
+import{app as glassApp}from"electron";glassApp.on("web-contents-created",(e,w)=>w.on("dom-ready",()=>{w.getType()==="window"&&w.insertCSS("html,body{background:transparent!important}.monaco-workbench{background-color:var(--vscode-titleBar-activeBackground)!important}.monaco-workbench>.monaco-grid-view,.monaco-workbench .part.titlebar{background-color:transparent!important}.monaco-workbench .pane-composite-part>.title{background-image:none!important}").catch(()=>{})}));
+JSEND
+    cp -p "$JS" "$JS.orig" && cat "$tmp" > "$JS" || { rm -f "$tmp"; return 1; }
+    rm -f "$tmp"
+    echo "vscode-glass: patched, restart VS Code"
+}
+
+unpatch() {
+    grep -qF "$MARK" "$JS" 2>/dev/null && [ -f "$JS.orig" ] && cat "$JS.orig" > "$JS"
+    rm -f "$JS.orig"
+}
+
+case "${1:-}" in
+    patch) patch ;;
+    unpatch) unpatch ;;
+    install)
+        patch || exit 1
+        [ "$(readlink -f "$0")" = "$BIN" ] || install -Dm755 -o root -g root "$0" "$BIN" || exit 1
+        command -v pacman >/dev/null 2>&1 || { echo "vscode-glass: run install again after each VS Code update"; exit 0; }
+        mkdir -p "$(dirname "$HOOK")"
+        cat > "$HOOK" <<HOOKEND
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/share/code/resources/app/out/mainImpl.js
+
+[Action]
+Description = Making VS Code windows see-through...
+When = PostTransaction
+Exec = $BIN patch
+HOOKEND
+        ;;
+    uninstall)
+        unpatch
+        rm -f "$HOOK" "$BIN"
+        echo "vscode-glass: removed, restart VS Code"
+        ;;
+    *) sed -n '2,5s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac

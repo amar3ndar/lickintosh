@@ -997,6 +997,7 @@ function run_uninstall
         rm -rf $p
     end
     sh $src/tools/lickintosh-windowglass uninstall >/dev/null
+    test -x /usr/local/bin/vscode-glass; and sh $src/tools/lickintosh-vscodeglass uninstall
     set -l xdg_rm (xdg_icons_dir)
     for t in $themes
         test -L $xdg_rm/$t; and rm -f $xdg_rm/$t
