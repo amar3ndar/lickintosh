@@ -700,13 +700,24 @@ Scope {
                     wallpaperPath: GlassWallpaper.path
                     screenSize: Qt.size(dockWin.screen.width, dockWin.screen.height)
                     windowPosition: Qt.point(0, dockWin.screen.height - dockWin.height)
-                    captureWindows: ShellConfig.options.glass.captureWindows
+                    captureWindows: ShellConfig.options.glass.captureWindows && !_hiddenDock.settled
                     captureInterval: ShellConfig.options.glass.captureIntervalMs
                     windowOpacity: ShellConfig.options.glass.windowOpacity
                     windowOpacityByClass: ShellConfig.options.glass.windowOpacityByClass
                     monitorName: dockWin.screen.name
                     element: "dock"
                     ready: !Theme.plainSurfaces
+                }
+
+                // A hidden dock has no glass to draw: stop capturing windows after a few seconds.
+                Timer {
+                    id: _hiddenDock
+                    readonly property bool dockHidden: dockRoot.pinned ? dockRoot.fullscreenActive : !dockRoot._dockReveal
+                    property bool settled: false
+                    interval: 5000
+                    running: dockHidden
+                    onDockHiddenChanged: if (!dockHidden) settled = false
+                    onTriggered: settled = true
                 }
 
                 MouseArea {

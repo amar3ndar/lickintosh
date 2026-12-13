@@ -774,17 +774,6 @@ Scope {
                 }
             }
 
-            Image {
-                visible: false
-                width: 1
-                height: 1
-                source: root.nextRandom !== "" ? "file://" + root.nextRandom : ""
-                asynchronous: true
-                cache: true
-                sourceSize: Qt.size(bgWin.width * (bgWin.screen?.devicePixelRatio ?? 1),
-                                     bgWin.height * (bgWin.screen?.devicePixelRatio ?? 1))
-            }
-
             Component {
                 id: imgComp
                 Image {

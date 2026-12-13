@@ -44,6 +44,13 @@ Item {
             armed = true
     }
 
+    // Give the capture buffers back once the window has been out of sight for a while.
+    Timer {
+        interval: 10000
+        running: root.armed && !root.wanted
+        onTriggered: root.armed = false
+    }
+
     onWantedChanged: evaluate()
     onCalmChanged: evaluate()
     onHasContentChanged: evaluate()

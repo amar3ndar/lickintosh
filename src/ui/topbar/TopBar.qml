@@ -81,7 +81,8 @@ Rectangle {
             wallpaperPath: GlassWallpaper.path
             screenSize: Qt.size(root.glassScreen.width, root.glassScreen.height)
             monitorName: root.glassScreen.name
-            captureWindows: ShellConfig.options.glass.captureWindows
+            // Windows only get under the bar when it hides itself; capturing them costs ~40 MB each.
+            captureWindows: ShellConfig.options.glass.captureWindows && ShellConfig.options.menuBar.autoHide
             captureInterval: ShellConfig.options.glass.captureIntervalMs
             windowOpacity: ShellConfig.options.glass.windowOpacity
             windowOpacityByClass: ShellConfig.options.glass.windowOpacityByClass
