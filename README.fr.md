@@ -36,6 +36,19 @@
 >
 > La valeur GPU demande un GPU Intel (pilote i915) et est masquée sinon. Testé uniquement sous Arch Linux.
 
+## • après corrections / améliorations •
+
+Captures de cette version. Les autres captures de cette page montrent le lickintosh d'origine.
+
+**Barre**
+<img src="src/assets/readme/after-topbar.jpg" alt="Barre">
+
+**Bureau**
+<img src="src/assets/readme/after-desktop.jpg" alt="Bureau">
+
+**Fenêtres Fichiers et kitty en verre**
+<img src="src/assets/readme/after-glass-windows.jpg" alt="Fenêtres Fichiers et kitty en verre">
+
 ## • fonctionnalités •
 
 **Barre supérieure**

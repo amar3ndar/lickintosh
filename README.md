@@ -29,6 +29,19 @@
 >
 > The GPU figure needs an Intel GPU (i915 driver) and is hidden otherwise. Tested on Arch Linux only.
 
+## • after fixes / improvements •
+
+Screenshots of this version. The other screenshots on this page show the original lickintosh.
+
+**Top bar**
+<img src="src/assets/readme/after-topbar.jpg" alt="Top bar">
+
+**Desktop**
+<img src="src/assets/readme/after-desktop.jpg" alt="Desktop">
+
+**Glass Files and kitty windows**
+<img src="src/assets/readme/after-glass-windows.jpg" alt="Glass Files and kitty windows">
+
 ## • features •
 
 **Top bar**
