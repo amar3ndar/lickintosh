@@ -89,7 +89,7 @@ set -g hypr_dst ~/.config/hypr
 
 set -g setup_only_assets fonts icons_desktop MacOS-Tahoe-Cursor config
 set -g managed shell.qml settings.qml installer.qml components services ui tools
-set -g required_tools 'magick|convert:imagemagick' brightnessctl:brightnessctl playerctl:playerctl wl-copy:wl-clipboard grim:grim slurp:slurp hyprpicker:hyprpicker jq:jq curl:curl xdg-open:xdg-utils xdg-user-dir:xdg-user-dirs pw-dump:pipewire wpctl:wireplumber nmcli:networkmanager bluetoothctl:bluez upower:upower powerprofilesctl:power-profiles-daemon 'wpa_supplicant|iwctl:wpa_supplicant' hyprpolkitagent:hyprpolkitagent dconf:dconf qt6ct:qt6ct hyprpm:hyprpm
+set -g required_tools 'magick|convert:imagemagick' brightnessctl:brightnessctl playerctl:playerctl wl-copy:wl-clipboard grim:grim slurp:slurp satty:satty 'gpu-screen-recorder|wf-recorder:gpu-screen-recorder' notify-send:libnotify hyprpicker:hyprpicker jq:jq curl:curl xdg-open:xdg-utils xdg-user-dir:xdg-user-dirs pw-dump:pipewire wpctl:wireplumber nmcli:networkmanager bluetoothctl:bluez upower:upower powerprofilesctl:power-profiles-daemon 'wpa_supplicant|iwctl:wpa_supplicant' hyprpolkitagent:hyprpolkitagent dconf:dconf qt6ct:qt6ct hyprpm:hyprpm
 
 set -l orig_argv $argv
 argparse skip-deps no-launch no-hypr reinstall doctor uninstall y/yes deps-plan deps-only gui cli -- $argv; or exit 1
@@ -434,6 +434,10 @@ function pkg_for --argument-names family item
                 case fedora
                     echo qt6-qtdeclarative
             end
+        case gpu-screen-recorder
+            test $family = arch; and echo gpu-screen-recorder; or echo wf-recorder
+        case libnotify
+            test $family = debian; and echo libnotify-bin; or echo libnotify
         case qt_wayland
             switch $family
                 case fedora

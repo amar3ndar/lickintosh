@@ -26,7 +26,7 @@
 > - Night Shift keeps working when Settings is closed.
 > - Dock: pinned apps open through their desktop entry, and Finder, Browser and Trash use the apps you have installed.
 > - Lower CPU and battery use: the compositor scene capture is off by default.
-> - `Print` takes an area screenshot (was `SUPER + Print`).
+> - `Prt Sc` opens a screenshot and screen recording overlay adapted from [Serpantinum](https://github.com/ilyamiro/serpantinum) (was `SUPER + Prt Sc`, area only).
 >
 > The GPU figure needs an Intel GPU (i915 driver) and is hidden otherwise. Tested on Arch Linux only.
 
@@ -169,8 +169,10 @@ The main modifier is `SUPER`.
 | `SUPER + SHIFT + 1` to `0` | Send the window to a workspace |
 | `CTRL + SUPER + left` / `right` | Previous / next workspace |
 | `SUPER + S` | Special workspace |
-| `Print` | Area screenshot, saved to `~/Pictures/Screenshots` and copied |
-| `SUPER + SHIFT + Print` | Area screenshot, copied only |
+| `Prt Sc` | Screenshot overlay: drag an area to save it to `~/Pictures/Screenshots` and copy it. `Tab` switches to screen recording. Press again to stop a recording |
+| `SHIFT + Prt Sc` | Same, then annotate the capture |
+| `SUPER + Prt Sc` | Whole screen |
+| `SUPER + SHIFT + Prt Sc` | Whole screen, then annotate |
 | `ALT + SUPER + Escape` | Kill a window (`hyprctl kill`) |
 
 ## • configuration •
@@ -225,6 +227,7 @@ The English and Spanish translations are recent and may contain mistakes. Some t
 
 - **Liquid Glass**: [OverShifted/LiquidGlass](https://github.com/OverShifted/LiquidGlass) (MIT) and MacTahoe Liquid KDE (GPL-3.0) served as study references for the effect. The shaders were modified and improved, and the capture system is ours. Licenses: `THIRD_PARTY_LICENSES/LiquidGlass-MIT.txt` and `THIRD_PARTY_LICENSES/MacTahoeLiquidKDE-GPL-3.0.txt`.
 - **MacShell**: music widget and the graphical installer are adapted from [0-ss/MacShell](https://github.com/0-ss/MacShell) (MIT). License: `THIRD_PARTY_LICENSES/MacShell-MIT.txt`.
+- **Serpantinum**: the screenshot overlay in `src/tools/screenshot/` is adapted from [ilyamiro/serpantinum](https://github.com/ilyamiro/serpantinum). That folder is under AGPL-3.0 and runs as a separate program. License: `THIRD_PARTY_LICENSES/Serpantinum-AGPL-3.0.md`. Its icon font is a subset of [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) Symbols (MIT). Text and QR code reading need `tesseract` and `zbar`, which are not installed for you.
 - **Icons**: [MacTahoe-icon-theme](https://github.com/vinceliuice/MacTahoe-icon-theme) by vinceliuice, "bold" variant.
 - **SF fonts, cursor and wallpapers**: shipped in `src/assets/`. Their rights belong to their respective authors (the San Francisco fonts are Apple resources).
 

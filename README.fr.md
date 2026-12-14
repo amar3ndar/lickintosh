@@ -33,7 +33,7 @@
 > - Night Shift continue de fonctionner quand les Réglages sont fermés.
 > - Dock : les apps épinglées s'ouvrent via leur entrée de bureau ; Finder, Navigateur et Corbeille utilisent les apps installées.
 > - Moins de CPU et de batterie : la capture de la scène du compositeur est désactivée par défaut.
-> - `Impr` capture une zone (au lieu de `SUPER + Impr`).
+> - `Impr` ouvre un outil de capture et d'enregistrement d'écran adapté de [Serpantinum](https://github.com/ilyamiro/serpantinum) (avant : `SUPER + Impr`, zone seulement).
 >
 > La valeur GPU demande un GPU Intel (pilote i915) et est masquée sinon. Testé uniquement sous Arch Linux.
 
@@ -174,8 +174,10 @@ Le modificateur principal est `SUPER`.
 | `SUPER + SHIFT + 1` à `0` | Envoyer la fenêtre à l'espace de travail |
 | `CTRL + SUPER + gauche` / `droite` | Espace de travail précédent / suivant |
 | `SUPER + S` | Espace de travail spécial |
-| `Impr` | Capture d'une zone, enregistrée dans `~/Pictures/Screenshots` et copiée |
-| `SUPER + SHIFT + Impr` | Capture d'une zone, copiée seulement |
+| `Impr` | Outil de capture : trace une zone pour l'enregistrer dans `~/Pictures/Screenshots` et la copier. `Tab` passe à l'enregistrement vidéo. Appuie à nouveau pour arrêter un enregistrement |
+| `SHIFT + Impr` | Pareil, puis annoter la capture |
+| `SUPER + Impr` | Tout l'écran |
+| `SUPER + SHIFT + Impr` | Tout l'écran, puis annoter |
 | `ALT + SUPER + Échap` | Tuer une fenêtre (`hyprctl kill`) |
 
 ## • configuration •
@@ -230,6 +232,7 @@ Les traductions anglaise et espagnole sont récentes et peuvent contenir des err
 
 - **Liquid Glass** : [OverShifted/LiquidGlass](https://github.com/OverShifted/LiquidGlass) (MIT) et MacTahoe Liquid KDE (GPL-3.0) ont servi de base d'étude pour l'effet. Les shaders ont été modifiés et améliorés, et le système de capture est le nôtre. Licences : `THIRD_PARTY_LICENSES/LiquidGlass-MIT.txt` et `THIRD_PARTY_LICENSES/MacTahoeLiquidKDE-GPL-3.0.txt`.
 - **MacShell** : le widget de musique et l'installateur graphique sont adaptés de [0-ss/MacShell](https://github.com/0-ss/MacShell) (MIT). Licence : `THIRD_PARTY_LICENSES/MacShell-MIT.txt`.
+- **Serpantinum** : l'outil de capture dans `src/tools/screenshot/` est adapté de [ilyamiro/serpantinum](https://github.com/ilyamiro/serpantinum). Ce dossier est sous AGPL-3.0 et tourne comme un programme séparé. Licence : `THIRD_PARTY_LICENSES/Serpantinum-AGPL-3.0.md`. Sa police d'icônes est un extrait de [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) Symbols (MIT). La lecture de texte et de QR codes demande `tesseract` et `zbar`, qui ne sont pas installés automatiquement.
 - **Icônes** : thème [MacTahoe-icon-theme](https://github.com/vinceliuice/MacTahoe-icon-theme) de vinceliuice, variante « bold ».
 - **Polices SF, curseur et fonds d'écran** : fournis dans `src/assets/`. Leurs droits appartiennent à leurs auteurs respectifs (les polices San Francisco sont des ressources d'Apple).
 

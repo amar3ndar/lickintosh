@@ -65,7 +65,7 @@ Singleton {
         { name: "Images et liens", about: "Miniatures de fonds d'écran, images, liens et dossiers utilisateur",
           pkgs: ["imagemagick", "curl", "jq", "xdg-utils", "xdg-user-dirs"] },
         { name: "Captures et couleurs", about: "Captures d'écran, pipette à couleurs et presse-papiers",
-          pkgs: ["grim", "slurp", "hyprpicker", "wl-clipboard"] },
+          pkgs: ["grim", "slurp", "satty", "gpu-screen-recorder", "hyprpicker", "wl-clipboard"] },
         { name: "Contrôles système", about: "Son, luminosité, médias, Bluetooth, Wi-Fi, batterie et profils d'énergie",
           pkgs: ["pipewire", "wireplumber", "brightnessctl", "playerctl", "networkmanager", "bluez", "upower", "power-profiles-daemon"] }
     ]

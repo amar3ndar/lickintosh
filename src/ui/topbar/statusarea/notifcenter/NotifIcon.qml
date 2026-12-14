@@ -21,7 +21,9 @@ Item {
 
     readonly property string resolvedSource: {
         if (root.icon !== "") {
-            if (root.icon.startsWith("file://")) return root.icon
+            // A file sent as the notification image: Quickshell wraps its path
+            if (root.icon.startsWith("image://icon//")) return root.icon.replace("image://icon/", "file://")
+            if (root.icon.startsWith("file://") || root.icon.startsWith("image://")) return root.icon
             if (root.icon.startsWith("/"))        return "file://" + root.icon
             var byIconName = IconResolver.byName(root.icon)
             if (byIconName !== "") return byIconName

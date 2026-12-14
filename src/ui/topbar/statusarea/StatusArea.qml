@@ -55,6 +55,36 @@ RowLayout {
         anchors.fill: parent
         spacing: 15
 
+        // Screen recording in progress: click to stop
+        Rectangle {
+            Layout.alignment: Qt.AlignVCenter
+            visible: RecordingState.isRecording
+            implicitWidth: recordingLabel.implicitWidth + 14
+            implicitHeight: 18
+            radius: height / 2
+            color: recordingMouse.containsMouse ? "#FF6961" : "#FF453A"
+
+            Text {
+                id: recordingLabel
+                anchors.centerIn: parent
+                text: "● " + RecordingState.elapsed
+                color: "#FFFFFF"
+                font.family: "SF Pro Text"
+                font.pixelSize: 12
+                font.weight: Font.Bold
+                font.features: { "tnum": 1 }
+                renderType: Text.NativeRendering
+            }
+
+            MouseArea {
+                id: recordingMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: RecordingState.stop()
+            }
+        }
+
         BTDeviceTray {
             Layout.alignment: Qt.AlignVCenter
             visible: implicitWidth > 0

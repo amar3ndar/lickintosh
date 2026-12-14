@@ -369,7 +369,6 @@ Scope {
     }
 
     readonly property bool focusOn: NotifService.dndEnabled
-    property bool recording: false
 
     function openCalculator() {
         var list = Hyprland.toplevels.values
@@ -412,14 +411,6 @@ Scope {
             onRead: line => console.warn("Calculator launch error: " + line)
         }
     }
-    Process { id: _shOn;       command: ["sh", "-c", "exec wf-recorder -f ~/Videos/screencast_$(date +%s).mp4"] }
-    Process {
-        id: _screenshotCmd
-        command: ["sh", "-c", "mkdir -p ~/Pictures/Screenshots && grim -g \"$(slurp)\" - | tee ~/Pictures/Screenshots/$(date +%F_%T).png | wl-copy"]
-        stderr: SplitParser {
-            onRead: line => console.warn("Screenshot error: " + line)
-        }
-    }
 
     property bool _ccLoaderActive: false
     onOpenedChanged: {
@@ -435,6 +426,19 @@ Scope {
         id: _ccCloseTimer
         interval: root.animationDur
         onTriggered: root._ccLoaderActive = false
+    }
+
+    // Waits for the panel to be gone, so it is not in the picture
+    function captureOnceClosed(options) {
+        _captureTimer.options = options
+        _captureTimer.start()
+        root.closing()
+    }
+    Timer {
+        id: _captureTimer
+        property var options: []
+        interval: root.animationDur + 150
+        onTriggered: RecordingState.screenshot(...options)
     }
 
     Loader {
@@ -1584,7 +1588,7 @@ Scope {
                                 MouseArea {
                                     anchors.fill: parent
                                     onClicked: {
-                                        _screenshotCmd.running = true
+                                        root.captureOnceClosed([])
                                     }
                                     onPressed: stageWidget.isPressed = true
                                     onReleased: stageWidget.isPressed = false
@@ -1608,23 +1612,19 @@ Scope {
                                 height: root.box
                                 radius: 32
                                 hideCause: root.wifiOpened || root.wifiClosing || root.btOpened || root.btClosing || root.playerExpanded || root.playerClosing || root.themeOpened || root.themeClosing
-                                enabled: root.recording
+                                enabled: RecordingState.isRecording
                                 CFVI {
                                     anchors.centerIn: parent
                                     width: 26
                                     height: 20
                                     icon: "screenshare.svg"
-                                    color: root.recording ? Theme.accent : "#fff"
+                                    color: RecordingState.isRecording ? Theme.accent : "#fff"
                                 }
                                 MouseArea {
                                     anchors.fill: parent
                                     onClicked: {
-                                        root.recording = !root.recording
-                                        if (root.recording) {
-                                            _shOn.running = true
-                                        } else {
-                                            _shOn.signal(2)
-                                        }
+                                        if (RecordingState.isRecording) RecordingState.stop()
+                                        else root.captureOnceClosed(["--video"])
                                     }
                                     onPressed: shareWidget.isPressed = true
                                     onReleased: shareWidget.isPressed = false

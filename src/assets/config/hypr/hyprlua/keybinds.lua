@@ -41,11 +41,13 @@ for _, direction in ipairs({ "left", "right", "up", "down" }) do
     )
 end
 
-hl.bind(
-    "PRINT",
-    hl.dsp.exec_cmd([[mkdir -p ~/Pictures/Screenshots && geom=$(slurp) && grim -g "$geom" - | tee ~/Pictures/Screenshots/$(date +%F_%T).png | wl-copy]])
-)
-hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
+-- Screenshot and screen recording overlay. While a recording runs, Prt Sc stops it.
+-- PRINT is the name Hyprland gives to the Prt Sc key.
+local screenshot = [[bash "${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/lickintosh/tools/screenshot/screenshot.sh"]]
+hl.bind("PRINT", hl.dsp.exec_cmd(screenshot))
+hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd(screenshot .. " --edit"))
+hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd(screenshot .. " --full"))
+hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd(screenshot .. " --full --edit"))
 
 for i = 1, 10 do
     local key = i % 10
