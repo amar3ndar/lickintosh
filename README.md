@@ -53,6 +53,9 @@ Screenshots of this version. The other screenshots on this page show the origina
 **Glass VS Code window** (optional)
 <img src="src/assets/readme/after-vscode.jpg" alt="Glass VS Code window">
 
+**Glass Android Studio window** (optional)
+<img src="src/assets/readme/after-android-studio.jpg" alt="Glass Android Studio window">
+
 ## • features •
 
 **Top bar**

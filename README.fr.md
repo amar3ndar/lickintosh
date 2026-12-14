@@ -60,6 +60,9 @@ Captures de cette version. Les autres captures de cette page montrent le lickint
 **Fenêtre VS Code en verre** (en option)
 <img src="src/assets/readme/after-vscode.jpg" alt="Fenêtre VS Code en verre">
 
+**Fenêtre Android Studio en verre** (en option)
+<img src="src/assets/readme/after-android-studio.jpg" alt="Fenêtre Android Studio en verre">
+
 ## • fonctionnalités •
 
 **Barre supérieure**
