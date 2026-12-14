@@ -47,6 +47,12 @@ Captures de cette version. Les autres captures de cette page montrent le lickint
 **Bureau**
 <img src="src/assets/readme/after-desktop.jpg" alt="Bureau">
 
+**Capture d'écran** (`Impr`)
+<img src="src/assets/readme/after-screenshot.jpg" alt="Capture d'écran">
+
+**Enregistrement d'écran** (`Impr`, puis `Tab`)
+<img src="src/assets/readme/after-recording.jpg" alt="Enregistrement d'écran">
+
 **Fenêtres Fichiers et kitty en verre**
 <img src="src/assets/readme/after-glass-windows.jpg" alt="Fenêtres Fichiers et kitty en verre">
 

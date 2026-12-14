@@ -40,6 +40,12 @@ Screenshots of this version. The other screenshots on this page show the origina
 **Desktop**
 <img src="src/assets/readme/after-desktop.jpg" alt="Desktop">
 
+**Screenshot overlay** (`Prt Sc`)
+<img src="src/assets/readme/after-screenshot.jpg" alt="Screenshot overlay">
+
+**Screen recording** (`Prt Sc`, then `Tab`)
+<img src="src/assets/readme/after-recording.jpg" alt="Screen recording">
+
 **Glass Files and kitty windows**
 <img src="src/assets/readme/after-glass-windows.jpg" alt="Glass Files and kitty windows">
 
