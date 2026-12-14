@@ -1,5 +1,9 @@
--- Liquid glass for kitty, Nautilus and VS Code only (https://github.com/hyprnux/hyprglass)
+-- Liquid glass for kitty, Nautilus and VS Code, and Android Studio if turned on (https://github.com/hyprnux/hyprglass)
 -- After a Hyprland update the plugin pauses itself until rebuilt.
+
+-- Set to true for glass Android Studio windows, then run: hyprctl reload
+local android_studio_glass = false
+
 local so = (os.getenv("HOME") or "") .. "/.local/share/hyprglass/hyprglass.so"
 
 local f = io.open(so, "r")
@@ -31,5 +35,18 @@ if hl.plugin.hyprglass then
     for _, class in ipairs({ "^kitty$", "^org\\.gnome\\.Nautilus$", "^com\\.microsoft\\.VSCode$" }) do
         hl.window_rule({ match = { class = class }, tag = "+hyprglass_enabled" })
         hl.window_rule({ match = { class = class }, tag = "+hyprglass_preset_kitty" })
+    end
+
+    -- Android Studio paints a solid black window, so the whole window is made see-through, text included.
+    -- The glass is brighter to make up for it. opacity: higher is easier to read, lower is clearer.
+    if android_studio_glass then
+        hg.preset("studio", {
+            inherits = "kitty",
+            dark = { brightness = 1.6, contrast = 1.0, saturation = 1.45, tint_color = 0x10101414 },
+        })
+        local studio = { class = "^jetbrains-studio$" }
+        hl.window_rule({ match = studio, opacity = "0.8 0.8" })
+        hl.window_rule({ match = studio, tag = "+hyprglass_enabled" })
+        hl.window_rule({ match = studio, tag = "+hyprglass_preset_studio" })
     end
 end

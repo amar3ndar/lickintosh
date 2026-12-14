@@ -30,6 +30,7 @@
 > - Barre : fond en verre, statistiques système en direct (disque, GPU, CPU, RAM, réseau), pastille de batterie, logo Arch, sélecteur de bureaux, recherche Spotlight. Les icônes Wi-Fi, Bluetooth, volume et IA sont masquées par défaut : réactive-les dans Réglages → Top Bar.
 > - Fenêtres kitty et Nautilus en verre, avec [hyprglass](https://github.com/hyprnux/hyprglass) (compilé par l'installateur).
 > - Fenêtres VS Code en verre, en option : lance `src/tools/lickintosh-vscodeglass install`. Un fichier de VS Code est modifié avec sudo, puis à chaque mise à jour sous Arch ; `uninstall` annule tout.
+> - Fenêtres Android Studio en verre, en option : mets `android_studio_glass = true` dans `~/.config/hypr/hyprlua/hyprglass.lua`, puis lance `hyprctl reload`. Le texte devient aussi un peu transparent.
 > - Night Shift continue de fonctionner quand les Réglages sont fermés.
 > - Dock : les apps épinglées s'ouvrent via leur entrée de bureau ; Finder, Navigateur et Corbeille utilisent les apps installées.
 > - Moins de CPU et de batterie : la capture de la scène du compositeur est désactivée par défaut.

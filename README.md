@@ -23,6 +23,7 @@
 > - Top bar: liquid glass background, live system stats (disk, GPU, CPU, RAM, network), battery pill, Arch logo, desktop switcher, Spotlight search. Wi-Fi, Bluetooth, volume and AI icons are hidden by default: turn them on in Settings → Top Bar.
 > - Glass kitty and Nautilus windows, using [hyprglass](https://github.com/hyprnux/hyprglass) (built by the installer).
 > - Optional glass VS Code windows: run `src/tools/lickintosh-vscodeglass install`. It patches one VS Code file with sudo, and again after each update on Arch; `uninstall` undoes it.
+> - Optional glass Android Studio windows: set `android_studio_glass = true` in `~/.config/hypr/hyprlua/hyprglass.lua`, then run `hyprctl reload`. The text becomes slightly see-through too.
 > - Night Shift keeps working when Settings is closed.
 > - Dock: pinned apps open through their desktop entry, and Finder, Browser and Trash use the apps you have installed.
 > - Lower CPU and battery use: the compositor scene capture is off by default.
