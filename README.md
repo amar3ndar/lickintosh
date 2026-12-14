@@ -28,6 +28,7 @@
 > - Dock: pinned apps open through their desktop entry, and Finder, Browser and Trash use the apps you have installed.
 > - Lower CPU and battery use: the compositor scene capture is off by default.
 > - `Prt Sc` opens a screenshot and screen recording overlay adapted from [Serpantinum](https://github.com/ilyamiro/serpantinum) (was `SUPER + Prt Sc`, area only).
+> - Key bindings follow Serpantinum's: see [Keybinds](#-keybinds-).
 >
 > The GPU figure needs an Intel GPU (i915 driver) and is hidden otherwise. Tested on Arch Linux only.
 
@@ -160,25 +161,33 @@ The main modifier is `SUPER`.
 
 | Shortcut | Action |
 |---|---|
-| `SUPER + Space` | Spotlight |
-| `CTRL + SUPER + Q` | Lock the screen |
-| `SUPER + T` | Terminal |
-| `SUPER + D` | File manager |
-| `SUPER + B` | Browser |
-| `SUPER + C` | Code editor |
-| `SUPER + M` | Media player |
+| `SUPER + Return` | Terminal (also `SUPER + T`) |
+| `SUPER + E` | File manager |
+| `SUPER + F` | Browser |
+| `SUPER + Z` | Zen Browser, if installed |
+| `SUPER + SHIFT + V` | pavucontrol, if installed |
+| `SUPER + A` | Spotlight |
+| `SUPER + C` | Clipboard history |
+| `SUPER + B` | Control Center |
+| `SUPER + N` | Wi-Fi |
+| `SUPER + V` | Volume |
+| `SUPER + M` or `SUPER + S` | Notch dashboard (music, calendar, notes) |
+| `SUPER + W` | Wallpaper settings |
+| `SUPER + H` | Settings |
+| `SUPER + D` | Turn top bar auto-hide on or off |
+| `SUPER + R` | Reload the shell and the Hyprland configuration |
+| `SUPER + L` or `CTRL + SUPER + Q` | Lock the screen |
+| `SUPER + Space` | Play / pause |
 | `SUPER + Q` | Close the window |
-| `SUPER + F` | Fullscreen |
-| `SUPER + V` | Floating window |
+| `SUPER + ALT + F` | Fullscreen |
+| `SUPER + SHIFT + F` | Floating window |
 | `ALT + Tab` / `ALT + SHIFT + Tab` | Application switcher (hold ALT, tap Tab to cycle, release ALT to switch) |
 | `SUPER + Tab` / `SUPER + SHIFT + Tab` | Next / previous window |
 | `SUPER + arrows` | Change focus |
-| `SUPER + SHIFT + arrows` | Move the window |
-| `SUPER + ALT + arrows` | Resize the window |
+| `SUPER + CTRL + arrows` | Move the window |
+| `SUPER + SHIFT + arrows` | Resize the window |
 | `SUPER + 1` to `0` | Go to workspace 1 to 10 |
 | `SUPER + SHIFT + 1` to `0` | Send the window to a workspace |
-| `CTRL + SUPER + left` / `right` | Previous / next workspace |
-| `SUPER + S` | Special workspace |
 | `Prt Sc` | Screenshot overlay: drag an area to save it to `~/Pictures/Screenshots` and copy it. `Tab` switches to screen recording. Press again to stop a recording |
 | `SHIFT + Prt Sc` | Same, then annotate the capture |
 | `SUPER + Prt Sc` | Whole screen |

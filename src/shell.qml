@@ -276,6 +276,18 @@ ShellRoot {
         id: lockScreen
     }
 
+    // For key bindings: hl.dsp.global("quickshell:<name>"). The Wi-Fi and volume
+    // panels have no icon to open under, so they go as far right as they can.
+    GlobalShortcut { name: "control-center"; onPressed: appRoot.ccOpened = !appRoot.ccOpened }
+    GlobalShortcut { name: "wifi";   onPressed: { appRoot.wifiX = 99999; appRoot.wifiOpened = !appRoot.wifiOpened } }
+    GlobalShortcut { name: "volume"; onPressed: { appRoot.volumeX = 99999; appRoot.volumeOpened = !appRoot.volumeOpened } }
+    GlobalShortcut { name: "dashboard"; onPressed: NotchState.toggleExpanded() }
+    GlobalShortcut { name: "clipboard"; onPressed: appRoot.spotlightOpened ? appRoot.spotlightOpened = false : LauncherState.openClipboard() }
+    GlobalShortcut { name: "settings";  onPressed: SettingsLauncher.open("") }
+    GlobalShortcut { name: "wallpaper"; onPressed: SettingsLauncher.open("WallpaperPage") }
+    GlobalShortcut { name: "bar-autohide"; onPressed: ShellConfig.options.menuBar.autoHide = !ShellConfig.options.menuBar.autoHide }
+    GlobalShortcut { name: "reload"; onPressed: { Quickshell.execDetached(["hyprctl", "reload"]); Quickshell.reload(true) } }
+
     Process {
         id: startupLockCheck
         command: ["sh", "-c", "m=\"${XDG_RUNTIME_DIR:-/tmp}/lickintosh-startup-lock\"; if [ -e \"$m\" ]; then echo skip; else : > \"$m\"; echo lock; fi"]

@@ -2,27 +2,45 @@ local programs = require("hyprlua/programs")
 
 local mainMod = "SUPER"
 
-hl.bind(mainMod .. " + space", hl.dsp.global("quickshell:spotlight"))
-hl.bind("CTRL + " .. mainMod .. " + Q", hl.dsp.global("lickintosh:lock"))
+-- Same shortcuts as Serpantinum (https://github.com/ilyamiro/serpantinum)
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(programs.terminal))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(programs.fileManager))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("zen-browser"))
+hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(programs.browser))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("pavucontrol"))
 
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + V", hl.dsp.window.float())
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind("ALT + " .. mainMod .. " + Escape", hl.dsp.exec_cmd("hyprctl kill"))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 
+hl.bind(mainMod .. " + A", hl.dsp.global("quickshell:spotlight"))
+hl.bind(mainMod .. " + C", hl.dsp.global("quickshell:clipboard"))
+hl.bind(mainMod .. " + B", hl.dsp.global("quickshell:control-center"))
+hl.bind(mainMod .. " + N", hl.dsp.global("quickshell:wifi"))
+hl.bind(mainMod .. " + V", hl.dsp.global("quickshell:volume"))
+hl.bind(mainMod .. " + M", hl.dsp.global("quickshell:dashboard"))
+hl.bind(mainMod .. " + S", hl.dsp.global("quickshell:dashboard"))
+hl.bind(mainMod .. " + W", hl.dsp.global("quickshell:wallpaper"))
+hl.bind(mainMod .. " + H", hl.dsp.global("quickshell:settings"))
+hl.bind(mainMod .. " + D", hl.dsp.global("quickshell:bar-autohide"))
+hl.bind(mainMod .. " + R", hl.dsp.global("quickshell:reload"))
+
+hl.bind(mainMod .. " + L", hl.dsp.global("lickintosh:lock"), { locked = true })
+hl.bind("XF86PowerOff", hl.dsp.global("lickintosh:lock"), { locked = true })
+hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+
+-- Not in Serpantinum, kept because the keys are free
+hl.bind(mainMod .. " + ALT + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(programs.terminal))
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(programs.fileManager))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(programs.browser))
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(programs.codeEditor))
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(programs.mediaPlayer))
+hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+hl.bind("CTRL + " .. mainMod .. " + Q", hl.dsp.global("lickintosh:lock"))
+hl.bind("ALT + " .. mainMod .. " + Escape", hl.dsp.exec_cmd("hyprctl kill"))
 
 hl.bind("ALT + Tab", hl.dsp.global("quickshell:switcher-next"))
 hl.bind("ALT + SHIFT + Tab", hl.dsp.global("quickshell:switcher-prev"))
 hl.bind(mainMod .. " + Tab", hl.dsp.window.cycle_next(), { repeating = true })
 hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }), { repeating = true })
 
-local resizeStep = 40
+local resizeStep = 50
 local resizeDeltas = {
     left = { -resizeStep, 0 },
     right = { resizeStep, 0 },
@@ -33,9 +51,9 @@ local resizeDeltas = {
 for _, direction in ipairs({ "left", "right", "up", "down" }) do
     local delta = resizeDeltas[direction]
     hl.bind(mainMod .. " + " .. direction, hl.dsp.focus({ direction = direction }))
-    hl.bind(mainMod .. " + SHIFT + " .. direction, hl.dsp.window.move({ direction = direction }))
+    hl.bind(mainMod .. " + CTRL + " .. direction, hl.dsp.window.move({ direction = direction }))
     hl.bind(
-        mainMod .. " + ALT + " .. direction,
+        mainMod .. " + SHIFT + " .. direction,
         hl.dsp.window.resize({ x = delta[1], y = delta[2], relative = true }),
         { repeating = true }
     )
@@ -54,11 +72,6 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
-
-hl.bind("CTRL + " .. mainMod .. " + left", hl.dsp.focus({ workspace = "e-1" }))
-hl.bind("CTRL + " .. mainMod .. " + right", hl.dsp.focus({ workspace = "e+1" }))
-
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))

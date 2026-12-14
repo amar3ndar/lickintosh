@@ -35,6 +35,7 @@
 > - Dock : les apps épinglées s'ouvrent via leur entrée de bureau ; Finder, Navigateur et Corbeille utilisent les apps installées.
 > - Moins de CPU et de batterie : la capture de la scène du compositeur est désactivée par défaut.
 > - `Impr` ouvre un outil de capture et d'enregistrement d'écran adapté de [Serpantinum](https://github.com/ilyamiro/serpantinum) (avant : `SUPER + Impr`, zone seulement).
+> - Les raccourcis clavier suivent ceux de Serpantinum : voir [Raccourcis](#-raccourcis-clavier-).
 >
 > La valeur GPU demande un GPU Intel (pilote i915) et est masquée sinon. Testé uniquement sous Arch Linux.
 
@@ -165,25 +166,33 @@ Le modificateur principal est `SUPER`.
 
 | Raccourci | Action |
 |---|---|
-| `SUPER + Espace` | Spotlight |
-| `CTRL + SUPER + Q` | Verrouiller l'écran |
-| `SUPER + T` | Terminal |
-| `SUPER + D` | Gestionnaire de fichiers |
-| `SUPER + B` | Navigateur |
-| `SUPER + C` | Éditeur de code |
-| `SUPER + M` | Lecteur multimédia |
+| `SUPER + Entrée` | Terminal (aussi `SUPER + T`) |
+| `SUPER + E` | Gestionnaire de fichiers |
+| `SUPER + F` | Navigateur |
+| `SUPER + Z` | Zen Browser, s'il est installé |
+| `SUPER + SHIFT + V` | pavucontrol, s'il est installé |
+| `SUPER + A` | Spotlight |
+| `SUPER + C` | Historique du presse-papiers |
+| `SUPER + B` | Control Center |
+| `SUPER + N` | Wi-Fi |
+| `SUPER + V` | Volume |
+| `SUPER + M` ou `SUPER + S` | Tableau de bord de l'encoche (musique, calendrier, notes) |
+| `SUPER + W` | Réglages du fond d'écran |
+| `SUPER + H` | Réglages |
+| `SUPER + D` | Active ou désactive le masquage automatique de la barre |
+| `SUPER + R` | Recharge le shell et la configuration Hyprland |
+| `SUPER + L` ou `CTRL + SUPER + Q` | Verrouiller l'écran |
+| `SUPER + Espace` | Lecture / pause |
 | `SUPER + Q` | Fermer la fenêtre |
-| `SUPER + F` | Plein écran |
-| `SUPER + V` | Fenêtre flottante |
+| `SUPER + ALT + F` | Plein écran |
+| `SUPER + SHIFT + F` | Fenêtre flottante |
 | `ALT + Tab` / `ALT + SHIFT + Tab` | Sélecteur d'applications (maintiens ALT, tape Tab pour défiler, relâche ALT pour basculer) |
 | `SUPER + Tab` / `SUPER + SHIFT + Tab` | Fenêtre suivante / précédente |
 | `SUPER + flèches` | Changer le focus |
-| `SUPER + SHIFT + flèches` | Déplacer la fenêtre |
-| `SUPER + ALT + flèches` | Redimensionner la fenêtre |
+| `SUPER + CTRL + flèches` | Déplacer la fenêtre |
+| `SUPER + SHIFT + flèches` | Redimensionner la fenêtre |
 | `SUPER + 1` à `0` | Aller à l'espace de travail 1 à 10 |
 | `SUPER + SHIFT + 1` à `0` | Envoyer la fenêtre à l'espace de travail |
-| `CTRL + SUPER + gauche` / `droite` | Espace de travail précédent / suivant |
-| `SUPER + S` | Espace de travail spécial |
 | `Impr` | Outil de capture : trace une zone pour l'enregistrer dans `~/Pictures/Screenshots` et la copier. `Tab` passe à l'enregistrement vidéo. Appuie à nouveau pour arrêter un enregistrement |
 | `SHIFT + Impr` | Pareil, puis annoter la capture |
 | `SUPER + Impr` | Tout l'écran |
